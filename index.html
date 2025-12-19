@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>QStreak Demo</title>
+  <meta name="description" content="QStreak demo: profit streaks, flips, and a thumb-friendly watchlist UI." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- LIST PAGE -->
+  <section id="page-list" class="page active" aria-label="Company list">
+    <div class="topbar">
+      <div class="brand">
+        <h1>QStreak</h1>
+        <div class="tag">Profit streaks • Flip alerts</div>
+      </div>
+
+      <div class="searchRow">
+        <input id="search" type="search" placeholder="Search ticker or name" autocomplete="off" inputmode="search" />
+
+        <div class="segmented" role="tablist" aria-label="Views">
+          <button id="tab-streaks" aria-pressed="true" type="button">Streaks</button>
+          <button id="tab-flips" aria-pressed="false" type="button">Flips</button>
+          <button id="tab-watch" aria-pressed="false" type="button">Watch</button>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <div class="sectionTitle" id="listTitle">Top profit streaks</div>
+      <div id="list"></div>
+
+      <div class="note">
+        Demo data only. The real app would compute streaks from GAAP Net Income (10‑Q/10‑K).
+      </div>
+    </main>
+  </section>
+
+  <!-- DETAIL PAGE -->
+  <section id="page-detail" class="page" aria-label="Company detail">
+    <div class="topbar">
+      <div class="detailTop">
+        <button class="back" id="backBtn" type="button">← Back</button>
+        <button class="watch" id="detailWatchBtn" type="button" aria-pressed="false" title="Watch">☆</button>
+      </div>
+    </div>
+
+    <main>
+      <div class="hero" id="hero"></div>
+
+      <div class="sectionTitle">Last 12 quarters</div>
+      <div class="qRow" id="qRow" aria-label="Last 12 quarters"></div>
+
+      <div class="sectionTitle">AI (Upsell)</div>
+      <div class="card" style="margin-top:10px;">
+        <div class="left">
+          <div class="ticker">Explain the flip 🔒</div>
+          <div class="name">Paid add‑on: 3 drivers + risk, linked to the filing.</div>
+          <div class="chips" style="margin-top:12px;">
+            <span class="chip">3 bullet drivers</span>
+            <span class="chip">1 key risk</span>
+            <span class="chip muted">Citations to 10‑Q</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="note">
+        The “AI” value is not the text generator — it’s that QStreak fetches the correct filing automatically,
+        summarizes it consistently, and sends it right when the streak changes.
+      </div>
+    </main>
+
+    <div class="actionBar" role="navigation" aria-label="Primary actions">
+      <button class="primary" id="alertBtn" type="button">Alert me if this flips</button>
+      <button class="secondary" id="shareBtn" type="button">Share</button>
+    </div>
+  </section>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
