@@ -4,13 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>QStreak Demo</title>
-  <meta name="description" content="QStreak demo: profit streaks, flips, and a thumb-friendly watchlist UI." />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
 
   <!-- LIST PAGE -->
-  <section id="page-list" class="page active" aria-label="Company list">
+  <section id="page-list" class="page active">
     <div class="topbar">
       <div class="brand">
         <h1>QStreak</h1>
@@ -18,7 +17,7 @@
       </div>
 
       <div class="searchRow">
-        <input id="search" type="search" placeholder="Search ticker or name" autocomplete="off" inputmode="search" />
+        <input id="search" type="search" placeholder="Search ticker or name" autocomplete="off" />
 
         <div class="segmented" role="tablist" aria-label="Views">
           <button id="tab-streaks" aria-pressed="true" type="button">Streaks</button>
@@ -39,7 +38,7 @@
   </section>
 
   <!-- DETAIL PAGE -->
-  <section id="page-detail" class="page" aria-label="Company detail">
+  <section id="page-detail" class="page">
     <div class="topbar">
       <div class="detailTop">
         <button class="back" id="backBtn" type="button">← Back</button>
@@ -51,7 +50,7 @@
       <div class="hero" id="hero"></div>
 
       <div class="sectionTitle">Last 12 quarters</div>
-      <div class="qRow" id="qRow" aria-label="Last 12 quarters"></div>
+      <div class="qRow" id="qRow"></div>
 
       <div class="sectionTitle">AI (Upsell)</div>
       <div class="card" style="margin-top:10px;">
@@ -72,11 +71,12 @@
       </div>
     </main>
 
-    <div class="actionBar" role="navigation" aria-label="Primary actions">
+    <div class="actionBar">
       <button class="primary" id="alertBtn" type="button">Alert me if this flips</button>
       <button class="secondary" id="shareBtn" type="button">Share</button>
     </div>
   </section>
+
   <!-- QUARTER GLANCE SHEET (Bottom Sheet) -->
   <div id="glanceOverlay" class="sheetOverlay" aria-hidden="true">
     <div class="sheet" id="glanceSheet" role="dialog" aria-modal="true" aria-labelledby="glanceTitle">
@@ -99,6 +99,9 @@
     </div>
   </div>
 
-  <script type="module" src="./app.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>
+
+
+
