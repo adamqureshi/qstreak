@@ -274,7 +274,12 @@ main{
   padding-bottom: 6px;
   scroll-snap-type: x mandatory;
 }
-.q{
+.q{ appearance: none;
+  -webkit-appearance: none;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+
   flex: 0 0 auto;
   scroll-snap-align: start;
   border: 1px solid var(--border);
